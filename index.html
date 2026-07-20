@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearPath – App Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF7;
+    --sage: #7A9E87;
+    --sage-light: #A8C5B0;
+    --sage-dark: #4E7A5F;
+    --navy: #1C2B3A;
+    --amber: #D4894A;
+    --amber-light: #F2C49B;
+    --red-warn: #C0392B;
+    --red-soft: #FAE8E6;
+    --green-ok: #27AE60;
+    --green-soft: #E6F4EC;
+    --text: #2C3E50;
+    --text-muted: #7F8C8D;
+    --border: #E0D9D0;
+    --shadow: 0 8px 32px rgba(28,43,58,0.10);
+    --shadow-sm: 0 2px 12px rgba(28,43,58,0.07);
+  }
+
+  body {
+    background: #E8E2DA;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 80px;
+    gap: 60px;
+    min-height: 100vh;
+  }
+
+  h1.app-title {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    text-align: center;
+  }
+  h1.app-title span { color: var(--sage-dark); }
+
+  .page-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  /* Phone shell */
+  .phone {
+    width: 375px;
+    min-height: 780px;
+    background: var(--warm-white);
+    border-radius: 44px;
+    box-shadow: 0 24px 80px rgba(28,43,58,0.22), inset 0 0 0 1.5px rgba(255,255,255,0.8);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status bar */
+  .status-bar {
+    background: var(--warm-white);
+    padding: 14px 28px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .status-icons { display: flex; gap: 6px; align-items: center; }
+
+  /* Screen content */
+  .screen { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+  /* ===================== SPLASH ===================== */
+  .splash {
+    background: linear-gradient(160deg, var(--sage-dark) 0%, var(--navy) 100%);
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 60px 30px;
+  }
+  .splash-logo {
+    width: 88px; height: 88px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem;
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255,255,255,0.25);
+  }
+  .splash h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    color: white;
+    letter-spacing: -1px;
+    text-align: center;
+  }
+  .splash p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    line-height: 1.6;
+    max-width: 260px;
+  }
+  .splash-btn {
+    margin-top: 20px;
+    background: white;
+    color: var(--sage-dark);
+    border: none;
+    border-radius: 50px;
+    padding: 18px 48px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .splash-sub {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ===================== HOME ===================== */
+  .home-header {
+    background: var(--sage-dark);
+    padding: 20px 24px 28px;
+    color: white;
+  }
+  .home-header .greeting { font-size: 0.85rem; opacity: 0.75; margin-bottom: 4px; }
+  .home-header h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; letter-spacing: -0.5px; }
+  .home-header .tagline { font-size: 0.85rem; opacity: 0.7; margin-top: 4px; }
+
+  .search-bar {
+    margin: 16px 20px 0;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    color: white;
+    font-size: 0.95rem;
+  }
+  .search-bar span { opacity: 0.6; }
+
+  .home-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; background: var(--cream); }
+
+  .section-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .quick-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .qa-card {
+    background: white;
+    border-radius: 18px;
+    padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 8px;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--border);
+  }
+  .qa-icon { font-size: 1.6rem; }
+  .qa-title { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+  .qa-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; }
+
+  .alert-card {
+    background: var(--red-soft);
+    border: 1.5px solid #F1B2AB;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .alert-card .icon { font-size: 1.3rem; margin-top: 2px; }
+  .alert-card .text { font-size: 0.85rem; color: #7B2D28; line-height: 1.5; }
+  .alert-card .text strong { display: block; margin-bottom: 2px; }
+
+  .tip-card {
+    background: var(--green-soft);
+    border: 1.5px solid #A8D8B8;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .tip-card .text { font-size: 0.85rem; color: #1D6B40; line-height: 1.5; }
+
+  /* ===================== SEARCH RESULT ===================== */
+  .result-header {
+    background: var(--warm-white);
+    padding: 16px 20px;
+    border-bottom: 1.5px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .back-btn {
+    width: 36px; height: 36px;
+    background: var(--cream);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    border: 1.5px solid var(--border);
+  }
+  .result-header h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--navy); }
+
+  .result-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; background: var(--cream); overflow-y: auto; }
+
+  .trust-score-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--border);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .score-row { display: flex; align-items: center; justify-content: space-between; }
+  .score-badge {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.4rem;
+    border: 3px solid;
+  }
+  .score-badge.good { background: var(--green-soft); color: var(--green-ok); border-color: var(--green-ok); }
+  .score-badge.warn { background: #FEF3E6; color: #C57A1A; border-color: #E8A838; }
+  .score-badge.bad { background: var(--red-soft); color: var(--red-warn); border-color: var(--red-warn); }
+  .score-badge small { font-size: 0.6rem; font-weight: 400; opacity: 0.7; }
+
+  .score-detail h4 { font-weight: 600; font-size: 1rem; color: var(--navy); }
+  .score-detail p { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+  .flags { display: flex; flex-direction: column; gap: 8px; }
+  .flag {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .flag.red { background: var(--red-soft); color: #7B2D28; }
+  .flag.amber { background: #FEF3E6; color: #7A4A10; }
+  .flag.green { background: var(--green-soft); color: #1D6B40; }
+
+  .reviews-section h4 { font-weight: 600; font-size: 0.9rem; color: var(--navy); margin-bottom: 10px; }
+  .review-card {
+    background: white;
+    border-radius: 14px;
+    padding: 14px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .review-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .stars { color: #E8A838; font-size: 0.85rem; }
+  .review-date { font-size: 0.72rem; color: var(--text-muted); }
+  .review-text { font-size: 0.82rem; color: var(--text); line-height: 1.5; }
+  .review-warn { font-size: 0.75rem; color: var(--red-warn); margin-top: 6px; font-weight: 500; }
+
+  .action-row { display: flex; gap: 10px; }
+  .btn-primary {
+    flex: 1; background: var(--sage-dark); color: white;
+    border: none; border-radius: 14px; padding: 14px;
+    font-size: 0.9rem; font-weight: 600; font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    flex: 1; background: white; color: var(--navy);
+    border: 1.5px solid var(--border); border-radius: 14px; padding: 14px;
+    font-size: 0.9rem; font-weight: 600; font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+
+  /* ===================== READ ALOUD ===================== */
+  .readaloud-header {
+    background: var(--navy);
+    padding: 20px 24px 24px;
+    color: white;
+  }
+  .readaloud-header h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; }
+  .readaloud-header p { font-size: 0.82rem; opacity: 0.65; margin-top: 4px; }
+
+  .readaloud-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; background: var(--cream); }
+
+  .text-size-row {
+    display: flex; align-items: center; gap: 10px;
+    background: white; border-radius: 14px; padding: 12px 16px;
+    border: 1.5px solid var(--border);
+  }
+  .text-size-row span { font-size: 0.82rem; color: var(--text-muted); }
+  .size-btns { display: flex; gap: 8px; margin-left: auto; }
+  .size-btn {
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 4px 12px;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+  }
+  .size-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+  .reading-card {
+    background: white; border-radius: 18px; padding: 20px;
+    border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+    flex: 1;
+  }
+  .reading-card p {
+    font-size: 1.15rem; line-height: 1.8; color: var(--text);
+    font-family: 'Fraunces', serif; font-weight: 300;
+  }
+  .reading-card .highlight { background: #FFF3CD; border-radius: 4px; padding: 0 3px; }
+
+  .playback-bar {
+    background: white; border-radius: 18px; padding: 16px 20px;
+    border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+  }
+  .progress-track {
+    height: 6px; background: var(--cream); border-radius: 3px; margin-bottom: 12px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; width: 35%; background: var(--sage-dark); border-radius: 3px; }
+  .playback-controls { display: flex; justify-content: center; align-items: center; gap: 20px; }
+  .ctrl-btn {
+    width: 44px; height: 44px;
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer;
+  }
+  .ctrl-btn.play {
+    width: 56px; height: 56px; background: var(--sage-dark); border-color: var(--sage-dark);
+    color: white; font-size: 1.3rem;
+  }
+  .speed-tag {
+    font-size: 0.72rem; font-weight: 600; color: var(--text-muted);
+    background: var(--cream); border-radius: 6px; padding: 3px 8px;
+    border: 1px solid var(--border); margin-left: auto;
+  }
+
+  /* ===================== SETTINGS ===================== */
+  .settings-header {
+    background: var(--warm-white);
+    padding: 20px 24px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .settings-header h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--navy); }
+  .settings-header p { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+  .settings-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 20px; flex: 1; background: var(--cream); }
+
+  .settings-group { display: flex; flex-direction: column; gap: 2px; }
+  .settings-group-title {
+    font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 6px; padding-left: 4px;
+  }
+
+  .setting-row {
+    background: white; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+    border: 1.5px solid var(--border);
+  }
+  .setting-row:first-of-type { border-radius: 14px 14px 4px 4px; }
+  .setting-row:last-of-type { border-radius: 4px 4px 14px 14px; }
+  .setting-row:only-of-type { border-radius: 14px; }
+  .setting-icon { font-size: 1.2rem; width: 32px; text-align: center; }
+  .setting-info { flex: 1; }
+  .setting-info strong { font-size: 0.9rem; color: var(--navy); display: block; }
+  .setting-info span { font-size: 0.75rem; color: var(--text-muted); }
+  .toggle {
+    width: 44px; height: 26px; border-radius: 13px;
+    position: relative; cursor: pointer;
+  }
+  .toggle.on { background: var(--sage-dark); }
+  .toggle.off { background: #CCC; }
+  .toggle::after {
+    content: ''; position: absolute;
+    width: 20px; height: 20px; background: white; border-radius: 50%;
+    top: 3px; transition: left 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .toggle.on::after { left: 21px; }
+  .toggle.off::after { left: 3px; }
+  .chevron { color: var(--text-muted); font-size: 0.85rem; }
+
+  .family-card {
+    background: var(--sage-dark);
+    border-radius: 18px; padding: 18px 20px;
+    color: white; display: flex; align-items: center; gap: 16px;
+  }
+  .family-icon { font-size: 2rem; }
+  .family-text h4 { font-weight: 600; font-size: 0.95rem; }
+  .family-text p { font-size: 0.78rem; opacity: 0.75; margin-top: 2px; line-height: 1.4; }
+  .family-btn {
+    margin-left: auto; background: white; color: var(--sage-dark);
+    border: none; border-radius: 10px; padding: 8px 14px;
+    font-size: 0.8rem; font-weight: 600; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; white-space: nowrap;
+  }
+
+  /* ===================== NAV BAR ===================== */
+  .nav-bar {
+    background: white; border-top: 1.5px solid var(--border);
+    padding: 10px 20px 20px;
+    display: flex; justify-content: space-around;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 0.65rem; font-weight: 500; color: var(--text-muted);
+    cursor: pointer;
+  }
+  .nav-item.active { color: var(--sage-dark); }
+  .nav-item .nav-icon { font-size: 1.3rem; }
+
+  /* Separator between phones */
+  .screen-group { display: flex; flex-direction: column; align-items: center; }
+</style>
+</head>
+<body>
+
+<h1 class="app-title">✦ <span>ClearPath</span> – App Design Mockup</h1>
+
+<!-- ===== SCREEN 1: SPLASH ===== -->
+<div class="screen-group">
+  <p class="page-label">Screen 1 — Welcome / Splash</p>
+  <div class="phone">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-icons">📶 🔋</div>
+    </div>
+    <div class="screen splash">
+      <div class="splash-logo">🛡️</div>
+      <h2>ClearPath</h2>
+      <p>Safe, simple online browsing — designed for peace of mind</p>
+      <button class="splash-btn">Get Started</button>
+      <span class="splash-sub">Already have an account? Sign in</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 2: HOME ===== -->
+<div class="screen-group">
+  <p class="page-label">Screen 2 — Home Dashboard</p>
+  <div class="phone">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-icons">📶 🔋</div>
+    </div>
+    <div class="screen">
+      <div class="home-header">
+        <div class="greeting">Good morning,</div>
+        <h2>Margaret 👋</h2>
+        <div class="tagline">What would you like to check today?</div>
+        <div class="search-bar">
+          🔍 <span>Paste a website or search…</span>
+        </div>
+      </div>
+      <div class="home-body">
+        <div class="section-title">Quick Actions</div>
+        <div class="quick-actions">
+          <div class="qa-card">
+            <div class="qa-icon">🏖️</div>
+            <div class="qa-title">Check a Holiday</div>
+            <div class="qa-desc">See reviews & warnings before you book</div>
+          </div>
+          <div class="qa-card">
+            <div class="qa-icon">🛍️</div>
+            <div class="qa-title">Check a Shop</div>
+            <div class="qa-desc">Is it trusted? Are there complaints?</div>
+          </div>
+          <div class="qa-card">
+            <div class="qa-icon">📧</div>
+            <div class="qa-title">Check an Email</div>
+            <div class="qa-desc">Could this be a scam?</div>
+          </div>
+          <div class="qa-card">
+            <div class="qa-icon">🔊</div>
+            <div class="qa-title">Read Aloud</div>
+            <div class="qa-desc">Have any text read to you clearly</div>
+          </div>
+        </div>
+        <div class="alert-card">
+          <div class="icon">⚠️</div>
+          <div class="text">
+            <strong>Scam Alert – this week</strong>
+            Fake Royal Mail texts are circulating. Do not click any link asking for a delivery fee.
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="icon" style="font-size:1.3rem">💡</div>
+          <div class="text"><strong>Tip:</strong> Always check the 1-star reviews before booking anywhere new — they often reveal the most important issues.</div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item active"><span class="nav-icon">🏠</span>Home</div>
+        <div class="nav-item"><span class="nav-icon">🔍</span>Check</div>
+        <div class="nav-item"><span class="nav-icon">🔊</span>Read</div>
+        <div class="nav-item"><span class="nav-icon">⚙️</span>Settings</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 3: SEARCH RESULT ===== -->
+<div class="screen-group">
+  <p class="page-label">Screen 3 — Safety Check Result</p>
+  <div class="phone">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-icons">📶 🔋</div>
+    </div>
+    <div class="screen">
+      <div class="result-header">
+        <div class="back-btn">←</div>
+        <h3>Safety Check</h3>
+      </div>
+      <div class="result-body">
+        <div class="trust-score-card">
+          <div class="score-row">
+            <div class="score-detail">
+              <h4>SunsetHolidays.co.uk</h4>
+              <p>Holiday booking website</p>
+            </div>
+            <div class="score-badge warn">
+              6.1<small>/10</small>
+            </div>
+          </div>
+          <div class="flags">
+            <div class="flag red">🚩 Multiple customers report bookings not being honoured</div>
+            <div class="flag red">🚩 35 complaints about cancellations in the last 3 months</div>
+            <div class="flag amber">⚠️ Customer service rated poorly — hard to get a refund</div>
+            <div class="flag green">✅ Website uses secure payment (https)</div>
+          </div>
+        </div>
+
+        <div class="reviews-section">
+          <h4>What people are saying</h4>
+          <div class="review-card">
+            <div class="review-top">
+              <span class="stars">★☆☆☆☆</span>
+              <span class="review-date">2 weeks ago</span>
+            </div>
+            <div class="review-text">Arrived at the hotel and they had no record of our booking. Spent hours on the phone. Complete nightmare.</div>
+            <div class="review-warn">⚠️ ClearPath flag: booking not honoured</div>
+          </div>
+          <div class="review-card">
+            <div class="review-top">
+              <span class="stars">★★★★★</span>
+              <span class="review-date">1 month ago</span>
+            </div>
+            <div class="review-text">Lovely holiday, no issues at all. Hotel was exactly as described and the price was great.</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-secondary">🔊 Read Aloud</button>
+          <button class="btn-primary">Find Safer Options</button>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+        <div class="nav-item active"><span class="nav-icon">🔍</span>Check</div>
+        <div class="nav-item"><span class="nav-icon">🔊</span>Read</div>
+        <div class="nav-item"><span class="nav-icon">⚙️</span>Settings</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 4: READ ALOUD ===== -->
+<div class="screen-group">
+  <p class="page-label">Screen 4 — Read Aloud</p>
+  <div class="phone">
+    <div class="status-bar" style="background: var(--navy); color: white;">
+      <span>9:41</span>
+      <div class="status-icons">📶 🔋</div>
+    </div>
+    <div class="screen">
+      <div class="readaloud-header">
+        <h2>Read Aloud 🔊</h2>
+        <p>Paste any text and ClearPath will read it to you</p>
+      </div>
+      <div class="readaloud-body">
+        <div class="text-size-row">
+          <span>Text size</span>
+          <div class="size-btns">
+            <button class="size-btn" style="font-size:0.75rem">A</button>
+            <button class="size-btn active" style="font-size:0.95rem">A</button>
+            <button class="size-btn" style="font-size:1.15rem">A</button>
+          </div>
+        </div>
+        <div class="reading-card">
+          <p>
+            Dear Margaret, your parcel has been <span class="highlight">held at the depot.</span> A delivery fee of £2.99 is required before we can release your package. Please visit the link below to complete payment…
+          </p>
+        </div>
+        <div class="alert-card">
+          <div class="icon">🚨</div>
+          <div class="text">
+            <strong>ClearPath Warning</strong>
+            This message looks like a scam. Royal Mail never asks for fees via text or email links. Do not click any links.
+          </div>
+        </div>
+        <div class="playback-bar">
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="playback-controls">
+            <div class="ctrl-btn">⏮</div>
+            <div class="ctrl-btn">⏪</div>
+            <div class="ctrl-btn play">⏸</div>
+            <div class="ctrl-btn">⏩</div>
+            <div class="ctrl-btn">⏭</div>
+            <div class="speed-tag">1×</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+        <div class="nav-item"><span class="nav-icon">🔍</span>Check</div>
+        <div class="nav-item active"><span class="nav-icon">🔊</span>Read</div>
+        <div class="nav-item"><span class="nav-icon">⚙️</span>Settings</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 5: SETTINGS ===== -->
+<div class="screen-group">
+  <p class="page-label">Screen 5 — Settings</p>
+  <div class="phone">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-icons">📶 🔋</div>
+    </div>
+    <div class="screen">
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <p>Customise ClearPath for you</p>
+      </div>
+      <div class="settings-body">
+
+        <div class="family-card">
+          <div class="family-icon">👨‍👩‍👧</div>
+          <div class="family-text">
+            <h4>Family Plan</h4>
+            <p>Linked to Sarah (daughter). She'll be notified if you need help.</p>
+          </div>
+          <button class="family-btn">Manage</button>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Accessibility</div>
+          <div class="setting-row">
+            <div class="setting-icon">🔤</div>
+            <div class="setting-info">
+              <strong>Large Text</strong>
+              <span>Makes all text bigger throughout the app</span>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-icon">🔊</div>
+            <div class="setting-info">
+              <strong>Auto Read Aloud</strong>
+              <span>Read results aloud automatically</span>
+            </div>
+            <div class="toggle off"></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-icon">🌙</div>
+            <div class="setting-info">
+              <strong>Dark Mode</strong>
+              <span>Easier on the eyes at night</span>
+            </div>
+            <div class="toggle off"></div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Safety</div>
+          <div class="setting-row">
+            <div class="setting-icon">🚨</div>
+            <div class="setting-info">
+              <strong>Scam Alerts</strong>
+              <span>Get notified of current UK scams</span>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-icon">👨‍👩‍👧</div>
+            <div class="setting-info">
+              <strong>Alert my family</strong>
+              <span>Notify Sarah if a scam is detected</span>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Account</div>
+          <div class="setting-row" style="border-radius: 14px;">
+            <div class="setting-icon">💳</div>
+            <div class="setting-info">
+              <strong>Subscription</strong>
+              <span>Family Plan – £4.99/month</span>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+        <div class="nav-item"><span class="nav-icon">🔍</span>Check</div>
+        <div class="nav-item"><span class="nav-icon">🔊</span>Read</div>
+        <div class="nav-item active"><span class="nav-icon">⚙️</span>Settings</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
